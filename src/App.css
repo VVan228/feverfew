@@ -1,48 +1,42 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
 .container {
   overflow: auto;
+  height: 100%;
 }
 
-.worksheet {
+.grid {
   /*font!!*/
   font-family: Inter, sans-serif;
+  border-top: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+  /* questionable */
+  user-select: none;
+}
 
+.row {
+  display: flex;
+}
 
-  table-layout: fixed;
-  border-top: 1px solid transparent;
-  border-left: 1px solid transparent;
+.cell {
+  box-sizing: border-box;
+  height: 100%;
   border-right: 1px solid #ccc;
   border-bottom: 1px solid #ccc;
-  /* very important */
-  border-spacing: 0px;
-  box-sizing: border-box;
-  width: 0;
-  /* questionable */
-  user-select: none; 
-}
-
-.worksheet > thead > tr > td {
-  border-top: 1px solid #ccc;
-  border-left: 1px solid #ccc;
-  border-right: 1px solid transparent;
-  border-bottom: 1px solid transparent;
-  background-color: #f3f3f3;
-  padding: 2px;
-}
-
-.worksheet > tbody > tr > td {
-  border-top: 1px solid #ccc;
-  border-left: 1px solid #ccc;
-  border-right: 1px solid transparent;
-  border-bottom: 1px solid transparent;
   padding: 4px;
   line-height: 1em;
   white-space: nowrap;
-
   overflow: hidden;
 }
 
-.worksheet > tbody > tr > td:first-child {
-  background-color: #f3f3f3;
+.cell.active {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
 }
 
 .resizer {
@@ -60,7 +54,7 @@
   outline: 0 solid transparent;
 }
 
-.worksheet > tbody > tr > td > input {
+.cell > input {
   border: 0;
   border-radius: 0;
   outline: 0;
