@@ -35,6 +35,7 @@ function Grid({
   renderCell,
 }: GridProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // visible range
   const [range, setRange] = useState<Range>({
     firstRow: 0,
     lastRow: -1,
