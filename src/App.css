@@ -6,21 +6,12 @@ body,
 }
 
 .container {
-  overflow: auto;
   height: 100%;
-}
-
-.grid {
-  /*font!!*/
   font-family: Inter, sans-serif;
-  border-top: 1px solid #ccc;
-  border-left: 1px solid #ccc;
-  /* questionable */
+  /* what does he even do */
   user-select: none;
-}
-
-.row {
-  display: flex;
+  borderTop: "1px solid #ccc";
+  borderLeft: "1px solid #ccc";
 }
 
 .cell {

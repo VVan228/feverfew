@@ -13,7 +13,7 @@ function Spreadsheet() {
 
   return (
     <div
-      style={{ height: "100%" }}
+      className="container"
       onClick={(e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>(".cell");
         if (el) setActive({ row: +el.dataset.row!, col: +el.dataset.col! });

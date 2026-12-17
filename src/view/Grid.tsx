@@ -86,10 +86,15 @@ function Grid({
   return (
     <div
       ref={ref}
-      className="container"
+      style={{ height: "100%", overflow: "auto" }}
       onScroll={(e) => update(e.currentTarget)}
     >
-      <div style={{ width: colOffsets[colNum], height: rowOffsets[rowNum] }}>
+      <div
+        style={{
+          width: colOffsets[colNum],
+          height: rowOffsets[rowNum],
+        }}
+      >
         <div
           style={{
             paddingTop: rowOffsets[firstRow],
