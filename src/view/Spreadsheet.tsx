@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Grid from "./Grid";
+import Cell from "./Cell";
 
 const ROWS = 1000;
 const COLS = 50;
@@ -9,6 +10,19 @@ const colOffsets = Array.from({ length: COLS + 1 }, (_, i) => i * 100);
 function Spreadsheet() {
   const [active, setActive] = useState<{ row: number; col: number } | null>(
     null,
+  );
+
+  // same function until active changes
+  const renderCell = useCallback(
+    (r: number, c: number) => (
+      <Cell
+        row={r}
+        col={c}
+        value={`${r}:${c}`}
+        isActive={active?.row === r && active?.col === c}
+      />
+    ),
+    [active],
   );
 
   return (
@@ -24,8 +38,7 @@ function Spreadsheet() {
         colNum={COLS}
         rowOffsets={rowOffsets}
         colOffsets={colOffsets}
-        valueGetter={(r, c) => `${r}:${c}`}
-        activeCell={active}
+        renderCell={renderCell}
       />
     </div>
   );

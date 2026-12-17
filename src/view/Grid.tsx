@@ -1,13 +1,12 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import Cell from "./Cell";
+import type { ReactNode } from "react";
 
 type GridProps = {
   rowNum: number;
   colNum: number;
   rowOffsets: number[];
   colOffsets: number[];
-  valueGetter: (row: number, col: number) => string;
-  activeCell: { row: number; col: number } | null;
+  renderCell: (row: number, col: number) => ReactNode;
 };
 
 type Range = {
@@ -33,8 +32,7 @@ function Grid({
   colNum,
   rowOffsets,
   colOffsets,
-  valueGetter,
-  activeCell,
+  renderCell,
 }: GridProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [range, setRange] = useState<Range>({
@@ -91,43 +89,34 @@ function Grid({
     >
       <div
         style={{
+          boxSizing: "border-box",
           width: colOffsets[colNum],
           height: rowOffsets[rowNum],
+          paddingTop: rowOffsets[firstRow],
+          paddingLeft: colOffsets[firstCol],
         }}
       >
-        <div
-          style={{
-            paddingTop: rowOffsets[firstRow],
-            paddingLeft: colOffsets[firstCol],
-          }}
-        >
-          {rows.map((r) => (
-            <div
-              key={r}
-              style={{
-                display: "flex",
-                height: rowOffsets[r + 1] - rowOffsets[r],
-              }}
-            >
-              {cols.map((c) => (
-                <div
-                  key={c}
-                  style={{
-                    width: colOffsets[c + 1] - colOffsets[c],
-                    flexShrink: 0,
-                  }}
-                >
-                  <Cell
-                    row={r}
-                    col={c}
-                    value={valueGetter(r, c)}
-                    isActive={activeCell?.row === r && activeCell?.col === c}
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        {rows.map((r) => (
+          <div
+            key={r}
+            style={{
+              display: "flex",
+              height: rowOffsets[r + 1] - rowOffsets[r],
+            }}
+          >
+            {cols.map((c) => (
+              <div
+                key={c}
+                style={{
+                  width: colOffsets[c + 1] - colOffsets[c],
+                  flexShrink: 0,
+                }}
+              >
+                {renderCell(r, c)}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );
