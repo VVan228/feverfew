@@ -1,5 +1,5 @@
 import "./App.css";
-import Spreadsheet from "./view/Spreadsheet";
+import Spreadsheet from "./spreadsheet/Spreadsheet";
 
 function App() {
   return <Spreadsheet />;
